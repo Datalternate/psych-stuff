@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rehab Internship — Counselling Skills Checklist</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0f1117;
+    color: #e8eaf0;
+    min-height: 100vh;
+    padding: 24px 16px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  header h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #a78bfa;
+    letter-spacing: 0.02em;
+  }
+  header p {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-top: 6px;
+  }
+  .progress-bar-wrap {
+    background: #1e2030;
+    border-radius: 20px;
+    height: 10px;
+    margin: 16px auto 8px;
+    max-width: 400px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    text-align: center;
+    font-size: 0.78rem;
+    color: #9ca3af;
+    margin-bottom: 28px;
+  }
+  .section {
+    background: #161822;
+    border: 1px solid #2a2d3e;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #1a1c2e;
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-header:hover { background: #1f2235; }
+  .section-icon { font-size: 1.3rem; }
+  .section-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #c4b5fd;
+    flex: 1;
+  }
+  .section-meta {
+    font-size: 0.75rem;
+    color: #6b7280;
+  }
+  .section-body { padding: 6px 0 10px; }
+  .skill-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 18px;
+    border-bottom: 1px solid #1e2030;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .skill-row:last-child { border-bottom: none; }
+  .skill-row:hover { background: #1c1e2f; }
+  .skill-row.done { opacity: 0.6; }
+  .checkbox {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #4b5563;
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .skill-row.done .checkbox {
+    background: #7c3aed;
+    border-color: #7c3aed;
+  }
+  .checkbox::after {
+    content: '✓';
+    font-size: 11px;
+    color: white;
+    display: none;
+  }
+  .skill-row.done .checkbox::after { display: block; }
+  .skill-info { flex: 1; }
+  .skill-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 2px;
+  }
+  .skill-row.done .skill-name { text-decoration: line-through; color: #6b7280; }
+  .skill-desc {
+    font-size: 0.76rem;
+    color: #9ca3af;
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+  .psychologist {
+    display: inline-block;
+    background: #2d1f5e;
+    color: #a78bfa;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .reset-btn {
+    display: block;
+    margin: 28px auto 0;
+    padding: 10px 28px;
+    background: transparent;
+    border: 1px solid #374151;
+    color: #9ca3af;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { border-color: #7c3aed; color: #a78bfa; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧠 Rehab Internship Checklist</h1>
+  <p>Counselling skills to lock in — session by session</p>
+  <div class="progress-bar-wrap"><div class="progress-bar" id="bar"></div></div>
+  <div class="progress-label" id="prog-label">0 of 0 skills completed</div>
+</header>
+
+<div id="checklist"></div>
+<button class="reset-btn" onclick="resetAll()">Reset All</button>
+
+<script>
+const data = [
+  {
+    icon: "🌱",
+    phase: "Early Sessions — Building the Foundation",
+    skills: [
+      {
+        name: "Active Listening",
+        desc: "Give full, undivided attention. Reflect body language, don't interrupt, track what's said AND what isn't.",
+        psych: "Carl Rogers — Person-Centred Therapy"
+      },
+      {
+        name: "Unconditional Positive Regard",
+        desc: "Accept the client without judgment, regardless of what they share. Communicate warmth consistently.",
+        psych: "Carl Rogers — Core Conditions"
+      },
+      {
+        name: "Empathic Reflection",
+        desc: "Mirror the client's emotional experience back to them accurately. 'It sounds like you felt…'",
+        psych: "Carl Rogers / Heinz Kohut — Self Psychology"
+      },
+      {
+        name: "Building Rapport & Trust",
+        desc: "Show consistency, reliability, and genuine interest. Be present, not performative.",
+        psych: "John Bowlby — Attachment Theory"
+      },
+      {
+        name: "Open-Ended Questioning",
+        desc: "Ask questions that invite elaboration rather than yes/no answers. 'Tell me more about…'",
+        psych: "Socrates → adapted by Aaron Beck — Socratic Questioning"
+      }
+    ]
+  },
+  {
+    icon: "🔍",
+    phase: "Mid Sessions — Exploration & Understanding",
+    skills: [
+      {
+        name: "Motivational Interviewing (MI)",
+        desc: "Explore ambivalence around substance use without confrontation. Roll with resistance, evoke change talk.",
+        psych: "William Miller & Stephen Rollnick — MI founders"
+      },
+      {
+        name: "Identifying Cognitive Distortions",
+        desc: "Help clients notice unhelpful thought patterns: catastrophising, black-and-white thinking, minimising.",
+        psych: "Aaron Beck — Cognitive Behavioural Therapy (CBT)"
+      },
+      {
+        name: "Psychoeducation",
+        desc: "Explain addiction cycles, triggers, and brain chemistry in accessible terms. Knowledge reduces shame.",
+        psych: "Albert Bandura — Social Learning Theory"
+      },
+      {
+        name: "Functional Analysis (ABC Model)",
+        desc: "Map Antecedents → Behaviour → Consequences to identify what drives substance use.",
+        psych: "B.F. Skinner — Operant Conditioning"
+      },
+      {
+        name: "Exploring the Therapeutic Alliance",
+        desc: "Periodically check in: 'How are you finding our sessions?' Repair ruptures openly and honestly.",
+        psych: "Irvin Yalom — Existential / Relational Therapy"
+      }
+    ]
+  },
+  {
+    icon: "🛠️",
+    phase: "Working Sessions — Skills Building",
+    skills: [
+      {
+        name: "Coping Skills Rehearsal",
+        desc: "Practise concrete strategies in-session (breathing, grounding, urge surfing) so they're ready under pressure.",
+        psych: "Marsha Linehan — Dialectical Behaviour Therapy (DBT)"
+      },
+      {
+        name: "Challenging & Reframing",
+        desc: "Gently dispute distorted beliefs and offer alternative, evidence-based interpretations.",
+        psych: "Albert Ellis — Rational Emotive Behaviour Therapy (REBT)"
+      },
+      {
+        name: "Strengths-Based Questioning",
+        desc: "Actively surface what the client has already survived, achieved, and done well. Build self-efficacy.",
+        psych: "Albert Bandura — Self-Efficacy Theory"
+      },
+      {
+        name: "Values Clarification",
+        desc: "Help the client identify what truly matters to them — and how current behaviour conflicts with those values.",
+        psych: "Steven Hayes — Acceptance & Commitment Therapy (ACT)"
+      },
+      {
+        name: "Relapse Prevention Planning",
+        desc: "Identify high-risk situations, warning signs, and a written action plan for when cravings escalate.",
+        psych: "G. Alan Marlatt — Relapse Prevention Model"
+      }
+    ]
+  },
+  {
+    icon: "🌀",
+    phase: "Deeper Work — Trauma & Meaning",
+    skills: [
+      {
+        name: "Trauma-Informed Care",
+        desc: "Ask 'What happened to you?' not 'What's wrong with you?' Prioritise safety, choice, and collaboration.",
+        psych: "Judith Herman — Trauma & Recovery"
+      },
+      {
+        name: "Narrative Therapy Techniques",
+        desc: "Help clients rewrite their story — separate the problem from the person. 'The addiction is not you.'",
+        psych: "Michael White & David Epston — Narrative Therapy"
+      },
+      {
+        name: "Exploring Secondary Gains",
+        desc: "Investigate what the substance use has been 'doing' for the client — numbing pain, providing connection.",
+        psych: "Sigmund Freud — Defence Mechanisms / Psychodynamic Theory"
+      },
+      {
+        name: "Mindfulness Integration",
+        desc: "Introduce present-moment awareness to interrupt automatic craving responses. Non-judgmental observation.",
+        psych: "Jon Kabat-Zinn — MBSR / Marsha Linehan — DBT"
+      },
+      {
+        name: "Existential Exploration",
+        desc: "Explore questions of purpose, meaning, and identity — especially crucial in recovery contexts.",
+        psych: "Viktor Frankl — Logotherapy / Existential Analysis"
+      }
+    ]
+  },
+  {
+    icon: "🚀",
+    phase: "Later Sessions — Consolidation & Transition",
+    skills: [
+      {
+        name: "Summarising & Reflecting Progress",
+        desc: "Highlight growth, name changes observed, reinforce identity as someone in recovery.",
+        psych: "Carl Rogers — Actualising Tendency"
+      },
+      {
+        name: "Goal Setting (SMART)",
+        desc: "Co-create specific, measurable, achievable, relevant, time-bound goals for post-rehab life.",
+        psych: "Edwin Locke — Goal-Setting Theory"
+      },
+      {
+        name: "Social Support Mapping",
+        desc: "Map the client's support network. Who is safe? Who is a risk? Who needs to be involved in aftercare?",
+        psych: "Urie Bronfenbrenner — Ecological Systems Theory"
+      },
+      {
+        name: "Managing Termination",
+        desc: "Process endings with intentionality. Normalise grief, consolidate gains, reinforce the therapeutic relationship's impact.",
+        psych: "John Bowlby — Attachment / Separation"
+      },
+      {
+        name: "Self-Disclosure (Judicious Use)",
+        desc: "Share brief, relevant personal experiences only when it serves the client's growth — not your own need.",
+        psych: "Irvin Yalom — Therapeutic Use of Self"
+      }
+    ]
+  }
+];
+
+let checked = JSON.parse(localStorage.getItem('rehab_checklist') || '{}');
+
+function save() {
+  localStorage.setItem('rehab_checklist', JSON.stringify(checked));
+}
+
+function getKey(si, ki) { return `${si}-${ki}`; }
+
+function updateProgress() {
+  let total = 0, done = 0;
+  data.forEach((s, si) => s.skills.forEach((_, ki) => {
+    total++;
+    if (checked[getKey(si, ki)]) done++;
+  }));
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('bar').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = `${done} of ${total} skills completed`;
+}
+
+function updateSectionMeta(si) {
+  const section = data[si];
+  const total = section.skills.length;
+  const done = section.skills.filter((_, ki) => checked[getKey(si, ki)]).length;
+  document.querySelector(`[data-section-meta="${si}"]`).textContent = `${done}/${total}`;
+}
+
+function toggle(si, ki) {
+  const key = getKey(si, ki);
+  checked[key] = !checked[key];
+  save();
+  const row = document.querySelector(`[data-row="${key}"]`);
+  row.classList.toggle('done', checked[key]);
+  updateSectionMeta(si);
+  updateProgress();
+}
+
+function resetAll() {
+  if (!confirm('Reset all progress?')) return;
+  checked = {};
+  save();
+  document.querySelectorAll('.skill-row').forEach(r => r.classList.remove('done'));
+  data.forEach((_, si) => updateSectionMeta(si));
+  updateProgress();
+}
+
+function render() {
+  const wrap = document.getElementById('checklist');
+  wrap.innerHTML = '';
+  data.forEach((section, si) => {
+    const total = section.skills.length;
+    const done = section.skills.filter((_, ki) => checked[getKey(si, ki)]).length;
+    const div = document.createElement('div');
+    div.className = 'section';
+    div.innerHTML = `
+      <div class="section-header">
+        <span class="section-icon">${section.icon}</span>
+        <span class="section-title">${section.phase}</span>
+        <span class="section-meta" data-section-meta="${si}">${done}/${total}</span>
+      </div>
+      <div class="section-body">
+        ${section.skills.map((skill, ki) => {
+          const key = getKey(si, ki);
+          const done = checked[key];
+          return `
+            <div class="skill-row${done ? ' done' : ''}" data-row="${key}" onclick="toggle(${si},${ki})">
+              <div class="checkbox"></div>
+              <div class="skill-info">
+                <div class="skill-name">${skill.name}</div>
+                <div class="skill-desc">${skill.desc}</div>
+                <span class="psychologist">📚 ${skill.psych}</span>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+    wrap.appendChild(div);
+  });
+  updateProgress();
+}
+
+render();
+</script>
+</body>
+</html>
